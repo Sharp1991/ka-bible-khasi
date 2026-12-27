@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  outputFileTracingIncludes: {
+    "/api/books/[slug]": [
+      "./source-data/khasi-nt-1979-three-source-comparison.json",
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {
